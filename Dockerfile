@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Build ----------
-FROM golang:1.23-alpine AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 
 # Abhängigkeiten zuerst, damit der Layer-Cache greift, solange sich go.mod/go.sum nicht ändern.

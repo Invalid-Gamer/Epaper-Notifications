@@ -1,7 +1,7 @@
 package test
 
 import (
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 	"errors"
 	"fmt"
 	"strings"

@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"epaper-notificaitons/internal/domain"
-	"epaper-notificaitons/internal/template"
+	"epaper-notifications/internal/domain"
+	"epaper-notifications/internal/template"
 )
 
 // ---------------------------------------------------------------- Helfer

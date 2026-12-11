@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/domain"
 )
 
 // ---------------------------------------------------------------- Helfer

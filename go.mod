@@ -1,4 +1,4 @@
-module epaper-notificaitons
+module epaper-notifications
 
 go 1.27
 

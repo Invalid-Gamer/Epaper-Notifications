@@ -9,7 +9,7 @@ import (
 	"context"
 	"time"
 
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 )
 
 // NotificationRepository speichert Versandaufträge und ihren Status.

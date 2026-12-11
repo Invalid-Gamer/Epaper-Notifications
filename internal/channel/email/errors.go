@@ -14,7 +14,7 @@ import (
 
 	gomail "github.com/wneessen/go-mail"
 
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 )
 
 // Fehlercodes dieses Channels (domain.SendError.Code).

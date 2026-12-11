@@ -17,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	"epaper-notificaitons/internal/api"
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/store/memory"
-	"epaper-notificaitons/internal/template"
+	"epaper-notifications/internal/api"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/store/memory"
+	"epaper-notifications/internal/template"
 )
 
 // version wird beim Build per -ldflags "-X main.version=..." gesetzt.

@@ -2,13 +2,13 @@ package test
 
 import (
 	"context"
-	"epaper-notificaitons/internal/store/memory"
+	"epaper-notifications/internal/store/memory"
 	"errors"
 	"sync"
 	"testing"
 	"time"
 
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 )
 
 var ctx = context.Background()

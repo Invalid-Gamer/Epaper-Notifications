@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"epaper-notificaitons/internal/config"
+	"epaper-notifications/internal/config"
 )
 
 // Name ist der Channel-Name und damit der Dateiname der Konfiguration (email.yaml).

@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/channel/email"
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/channel/email"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/domain"
 )
 
 // defaultFactories sind alle verfügbaren Channel-Implementierungen. Ein neuer

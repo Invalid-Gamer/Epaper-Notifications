@@ -12,10 +12,10 @@ import (
 	"sync"
 	"testing"
 
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/channel/email"
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/channel/email"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/domain"
 )
 
 // chStub ist ein Channel für Tests: Er merkt sich Nachrichten und kann Fehler liefern.

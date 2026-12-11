@@ -1,7 +1,7 @@
 package test
 
 import (
-	"epaper-notificaitons/internal/config"
+	"epaper-notifications/internal/config"
 	"errors"
 	"fmt"
 	"log/slog"

@@ -16,9 +16,9 @@ import (
 
 	gomail "github.com/wneessen/go-mail"
 
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/domain"
 )
 
 // Channel verschickt E-Mails per SMTP.

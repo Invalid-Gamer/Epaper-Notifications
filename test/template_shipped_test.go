@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"epaper-notificaitons/internal/domain"
-	"epaper-notificaitons/internal/template"
+	"epaper-notifications/internal/domain"
+	"epaper-notifications/internal/template"
 )
 
 // Beispieldaten für jedes mitgelieferte Template. Kommt ein neues Template in

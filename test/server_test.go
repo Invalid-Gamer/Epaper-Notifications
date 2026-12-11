@@ -2,7 +2,7 @@ package test
 
 import (
 	"context"
-	"epaper-notificaitons/internal/api"
+	"epaper-notifications/internal/api"
 	"io"
 	"log/slog"
 	"net"

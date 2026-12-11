@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"epaper-notificaitons/internal/domain"
-	"epaper-notificaitons/internal/store"
+	"epaper-notifications/internal/domain"
+	"epaper-notifications/internal/store"
 )
 
 // New erzeugt einen leeren Store mit beiden Repositories.

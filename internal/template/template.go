@@ -29,7 +29,7 @@ import (
 	"strings"
 	texttemplate "text/template"
 
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 )
 
 const fileExt = ".tmpl"

@@ -19,8 +19,8 @@ import (
 	"sort"
 	"strings"
 
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/domain"
 )
 
 // Message ist eine fertig gerenderte Nachricht, die ein Channel verschickt.

@@ -14,7 +14,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"epaper-notificaitons/internal/domain"
+	"epaper-notifications/internal/domain"
 )
 
 var (

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"epaper-notificaitons/internal/config"
-	"epaper-notificaitons/internal/template"
+	"epaper-notifications/internal/config"
+	"epaper-notifications/internal/template"
 )
 
 const templatesUsage = `Usage:

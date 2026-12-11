@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"epaper-notificaitons/internal/channel"
-	"epaper-notificaitons/internal/channel/email"
-	"epaper-notificaitons/internal/config"
+	"epaper-notifications/internal/channel"
+	"epaper-notifications/internal/channel/email"
+	"epaper-notifications/internal/config"
 )
 
 // ---------------------------------------------------------------- Helfer

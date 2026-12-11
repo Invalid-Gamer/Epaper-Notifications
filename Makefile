@@ -2,7 +2,7 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMPOSE ?= docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help build run test test-race cover lint fmt tidy templates-check template-render network up dev down restart logs ps clean
+.PHONY: help build run test test-race cover lint fmt tidy templates-check template-render mail-test network up down restart logs ps clean
 
 help: ## Diese Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -41,27 +41,28 @@ template-render: ## Template rendern: make template-render T=alert D='{"title":"
 	go run ./cmd/epaper-notifications templates render $(T) '$(D)'
 
 # ---------------------------------------------------------------- Docker
+mail-test: ## Testmail über den konfigurierten SMTP-Server senden: make mail-test TO=du@example.com
+	@test -n "$(TO)" || { echo 'Aufruf: make mail-test TO=du@example.com'; exit 2; }
+	go run ./cmd/epaper-notifications channels test email --to $(TO)
+
 network: ## Externes Docker-Netzwerk anlegen, falls es fehlt
 	@net=$$(grep -E '^DOCKER_NETWORK=' .env 2>/dev/null | cut -d= -f2); net=$${net:-platform}; \
 	docker network inspect $$net >/dev/null 2>&1 && echo "Netzwerk '$$net' existiert bereits" || docker network create $$net
 
-up: ## Notifier im Hintergrund starten
+up: ## Epaper-Notifications im Hintergrund starten
 	VERSION=$(VERSION) $(COMPOSE) up -d --build
 
-dev: ## Notifier + Mailpit starten
-	VERSION=$(VERSION) $(COMPOSE) --profile dev up -d --build
+down: ## Stoppen
+	$(COMPOSE) down
 
-down: ## Alles stoppen (auch Mailpit)
-	$(COMPOSE) --profile dev down
-
-restart: ## Notifier neu starten (z. B. nach Template-/Config-Änderung)
+restart: ## Epaper-Notifications neu starten (z. B. nach Template-/Config-Änderung)
 	$(COMPOSE) restart epaper-notifications
 
 logs: ## Logs verfolgen
 	$(COMPOSE) logs -f epaper-notifications
 
 ps: ## Container-Status inkl. Healthcheck
-	$(COMPOSE) --profile dev ps
+	$(COMPOSE) ps
 
 clean: ## Build-Artefakte löschen
 	rm -rf bin coverage.out

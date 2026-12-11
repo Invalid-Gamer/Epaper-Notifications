@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"epaper-notificaitons/internal/api"
+	"epaper-notificaitons/internal/channel"
 	"epaper-notificaitons/internal/config"
 	"epaper-notificaitons/internal/store/memory"
 	"epaper-notificaitons/internal/template"
@@ -33,6 +34,8 @@ func main() {
 			os.Exit(healthcheck())
 		case "templates":
 			os.Exit(templatesCommand(os.Args[2:], os.Stdin, os.Stdout, os.Stderr))
+		case "channels":
+			os.Exit(channelsCommand(os.Args[2:], os.Stdout, os.Stderr))
 		}
 	}
 	if err := run(); err != nil {
@@ -74,6 +77,13 @@ func run() error {
 	for _, c := range channels {
 		logger.Info("channel config loaded", "channel", c.Name, "file", c.Path)
 	}
+	// Jede Konfiguration wird von ihrer Implementierung vollständig geprüft. Ein
+	// Fehler (oder eine Datei ohne Implementierung) verhindert den Start.
+	chReg, err := channel.Build(channels, defaultFactories(), logger)
+	if err != nil {
+		return err
+	}
+	_ = chReg // wird ab Phase 4 (Dispatcher) verdrahtet
 
 	// 3. Templates. Fehler (Syntax, unbekannte Variablen, ...) verhindern den Start.
 	tpls, err := template.Load(cfg.TemplatesDir)
@@ -83,7 +93,7 @@ func run() error {
 	if tpls.Len() == 0 {
 		return fmt.Errorf("no templates found in %s (expected *.tmpl files)", cfg.TemplatesDir)
 	}
-	if err := checkTemplateChannels(tpls, channels); err != nil {
+	if err := checkTemplateChannels(tpls, chReg.Names()); err != nil {
 		return err
 	}
 	for _, info := range tpls.List() {
@@ -170,20 +180,18 @@ func healthcheck() int {
 }
 
 // checkTemplateChannels stellt sicher, dass jedes Template einen Channel
-// verwendet, für den eine Konfigurationsdatei existiert. Sonst fiele der Fehler
+// verwendet, der konfiguriert und implementiert ist. Sonst fiele der Fehler
 // erst beim ersten Versand auf.
-func checkTemplateChannels(tpls *template.Registry, channels []config.ChannelConfig) error {
-	have := make(map[string]bool, len(channels))
-	names := make([]string, 0, len(channels))
-	for _, c := range channels {
-		have[c.Name] = true
-		names = append(names, c.Name)
+func checkTemplateChannels(tpls *template.Registry, channelNames []string) error {
+	have := make(map[string]bool, len(channelNames))
+	for _, n := range channelNames {
+		have[n] = true
 	}
 	var problems []string
 	for _, info := range tpls.List() {
 		if !have[info.Channel] {
-			problems = append(problems, fmt.Sprintf("template %q uses channel %q, but there is no config/channels/%s.yaml (available: %s)",
-				info.Name, info.Channel, info.Channel, strings.Join(names, ", ")))
+			problems = append(problems, fmt.Sprintf("template %q uses channel %q, which is not available (available: %s)",
+				info.Name, info.Channel, strings.Join(channelNames, ", ")))
 		}
 	}
 	if len(problems) > 0 {

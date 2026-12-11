@@ -1,8 +1,7 @@
-# Epaper Notifications + (optional) Mailpit zum Testen.
+# Epaper Notifications.
 #
 #   make network   # einmalig: externes Netzwerk anlegen, falls es noch nicht existiert
-#   make up        # nur Epaper Notifications
-#   make dev       # Epaper Notifications + Mailpit (Mail-UI: http://localhost:8025)
+#   make up        # starten (Mailserver und Zugangsdaten kommen aus .env)
 
 services:
   epaper-notifications:
@@ -35,16 +34,7 @@ services:
       resources:
         limits:
           memory: 256M
-
-  mailpit:
-    image: axllent/mailpit:latest
-    container_name: epaper-notifications-mailpit
-    profiles: ["dev"]
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8025:8025"   # Web-UI
-    networks:
-      - platform
+    user: "1000:1000"
 
 networks:
   platform:

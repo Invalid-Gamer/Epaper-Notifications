@@ -1,6 +1,6 @@
 # Templates schreiben
 
-Ein Template ist **eine Datei** in ``. Der Dateiname ohne `.tmpl` ist der Template-Name, den andere Services im Request angeben (`password_reset.tmpl` wird zu `"template": "password_reset"`).
+Ein Template ist **eine Datei** in diesem Ordner (`templates/`). Der Dateiname ohne `.tmpl` ist der Template-Name, den andere Services im Request angeben (`password_reset.tmpl` wird zu `"template": "password_reset"`).
 
 ## Aufbau
 
@@ -24,13 +24,13 @@ Oben steht ein YAML-Header zwischen zwei `---`-Zeilen, darunter der Body als [Go
 
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `channel` | ja | Über welchen Channel das Template verschickt wird (`email`). Es muss eine passende Datei `config/channels/<channel>.yaml` geben. |
+| `channel` | ja | Über welchen Channel das Template verschickt wird (`email`). Es muss eine passende Datei `config/channels/<channel>.yaml` und eine Implementierung geben (aktuell: `email`), sonst startet der Service nicht. |
 | `format` | ja | `html` oder `text`. Es gibt bewusst keinen Default, damit man es entscheidet. |
 | `subject` | ja | Betreff, ebenfalls ein Template (`"Hallo {{.user_name}}"`). Immer Text, nie HTML. |
 | `required` | nein | Variablen, die der Aufrufer angeben muss. Fehlt eine, lehnt die API den Request mit HTTP 422 ab und nennt sie (API ab Phase 5, die Prüfung selbst gibt es schon). |
 | `optional` | nein | Variablen, die fehlen dürfen. Sind sie nicht angegeben, sind sie leer. |
 | `description` | nein | Kurzbeschreibung, erscheint in `GET /v1/templates` (ab Phase 5). |
-| `from` | nein | Eigener Absender nur für dieses Template, z. B. `"Support <support@example.com>"`. Ohne Angabe gilt der Default des Channels (wirksam ab Phase 3). |
+| `from` | nein | Eigener Absender nur für dieses Template, z. B. `"Support <support@example.com>"`. Ohne Angabe gilt der Absender des Accounts aus `config/channels/email.yaml`. |
 
 Unbekannte Header-Felder sind ein Fehler. So fällt ein Tippfehler wie `subjct:` beim Start auf.
 

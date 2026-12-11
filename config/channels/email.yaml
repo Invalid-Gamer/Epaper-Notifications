@@ -7,6 +7,9 @@
 # Platzhalter:  ${VAR}           Wert aus der Umgebung (.env), Fehler wenn nicht gesetzt
 #               ${VAR:-default}  mit Default
 # Passwörter gehören in die .env, nie direkt in diese Datei.
+#
+# Alle Optionen und die Fehlerbehandlung: config/channels/CHANNELS.md
+# Verbindung prüfen:  make mail-test TO=du@example.com
 
 # Account, der verwendet wird, wenn ein Request keinen "account" angibt.
 default_account: main
@@ -14,17 +17,20 @@ default_account: main
 accounts:
   main:
     host: ${SMTP_HOST}
-    port: ${SMTP_PORT:-587}
+    port: ${SMTP_PORT:-587}         # Default je nach tls: starttls 587, tls 465, none 25
     tls: ${SMTP_TLS:-starttls}      # starttls | tls | none
+    auth: ${SMTP_AUTH:-auto}        # auto | plain | login (bei tls: none und Login: plain oder login setzen)
     username: ${SMTP_USER:-}
     password: ${SMTP_PASSWORD:-}
     from: ${SMTP_FROM:-DoorSign <noreply@example.com>}
-    timeout: 10s
+    timeout: 10s                    # Verbindungsaufbau und jeder SMTP-Schritt (1s bis 5m)
+    skip_tls_verify: ${SMTP_SKIP_TLS_VERIFY:-false}   # nur für Testserver mit selbstsigniertem Zertifikat
+    # helo_name: mail.example.com   # Name im EHLO, falls der Server den Container-Hostnamen ablehnt
 
-  # Weiterer Account (später per "account": "marketing" im Request auswählbar):
+  # Weiterer Account (später per "account": "marketing" im Request auswählbar).
+  # Bei mehreren Accounts ist default_account Pflicht.
   # marketing:
   #   host: ${SMTP_MARKETING_HOST}
-  #   port: 587
   #   tls: starttls
   #   username: ${SMTP_MARKETING_USER}
   #   password: ${SMTP_MARKETING_PASSWORD}
